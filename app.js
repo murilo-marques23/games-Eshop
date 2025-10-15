@@ -3,16 +3,10 @@ const app = express();
 const morgan = require('morgan');
 const bodyParser = require('body-parser');
 const Sequelize = require('sequelize');
-const productsSchema = require('./models/products');
 
-const sequelize = new Sequelize('estudando_api', 'root', '123', {
-    dialect: 'mysql'
-})
-
-productsSchema.sync().then((data) => {
-    console.log('Table foi criada');
-}).cathc((err) => {
-    console.log('Erro ao criar a tabela');
+const sequelize = new Sequelize({
+    dialect: 'sqlite',
+    storage: 'database.sqlite'
 })
 
 sequelize.authenticate().then(() => {

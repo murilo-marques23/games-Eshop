@@ -1,15 +1,31 @@
-const Sequelize = require('sequelize');
-const { DataTypes } = require('sequelize');
+const { Model } = require('sequelize');
 
-const productsSchema = Sequelize.define('product', {
-    name: {
-        type: DataTypes.STRING,
-        allowNull: false
+module.exports = (sequelize, DataTypes, nomeTable = 'products') => {
+  class Products extends Model {}
+  Products.init(
+    {
+        name: {
+            type: DataTypes.STRING,
+            allowNull: false
+        },
+        price: {
+            type: DataTypes.FLOAT,
+            allowNull: false
+        }
     },
-    price: {
-        type: DataTypes.FLOAT,
-        allowNull: false
-    }
-});
+    {
+      sequelize,
+      modelName: nomeTable,
+      timestamps: false,
+    },
+  );
 
-module.exports = productsSchema;
+Products.sync().then((data) => {
+    console.log('Table foi criada');
+}).catch((err) => {
+    console.log('Erro ao criar a tabela');
+})
+
+
+  return Products;
+};

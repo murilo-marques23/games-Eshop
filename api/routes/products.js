@@ -1,8 +1,9 @@
 const express = require('express');
 const router = express.Router();
 const Sequelize = require('sequelize');
+const app = require('../../app');
 
-const productsSchema = require('../../models/products');
+const productsModel = require('../../models/products');
 
 router.get('/',  (req, res, next) => {
     res.status(200).json({
@@ -10,8 +11,15 @@ router.get('/',  (req, res, next) => {
     });
 });
 
-router.post('/',  (req, res, next) => {
-    const products = new productsSchema({
+router.post('/',  async (req, res, next) => {
+    console.log(req.body);
+    // const products = new productsSchema({
+    //     name: req.body.name,
+    //     price: req.body.price
+    // })
+    const sequelize = app.sequelize;
+
+    const product = await productsModel(sequelize, Sequelize.DataTypes).create({
         name: req.body.name,
         price: req.body.price
     })
